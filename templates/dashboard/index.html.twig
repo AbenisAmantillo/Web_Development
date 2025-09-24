@@ -1,0 +1,89 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ company_name }} - Dashboard{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon"></div>
+                    <div class="company-info">
+                        <h1>{{ company_name }}</h1>
+                        <p class="tagline">{{ tagline }}</p>
+                    </div>
+                </div>
+                <div class="nav-tabs">
+                    <a href="{{ path('app_dashboard') }}" class="nav-tab active">Dashboard</a>
+                    <a href="#" class="nav-tab">Properties</a>
+                    <a href="#" class="nav-tab">Clients</a>
+                    <a href="#" class="nav-tab">Reports</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-icon">🏠</div>
+                <div class="metric-value">{{ metrics.active_listings }}</div>
+                <div class="metric-label">Active Listings</div>
+                <div class="metric-change">{{ metrics.growth_data.listings_growth }} this month</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">💰</div>
+                <div class="metric-value">{{ metrics.monthly_revenue }}</div>
+                <div class="metric-label">Monthly Revenue</div>
+                <div class="metric-change">{{ metrics.growth_data.revenue_growth }} this month</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">📈</div>
+                <div class="metric-value">{{ metrics.properties_sold }}</div>
+                <div class="metric-label">Properties Sold</div>
+                <div class="metric-change">{{ metrics.growth_data.sold_growth }} this month</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">👥</div>
+                <div class="metric-value">{{ metrics.active_clients }}</div>
+                <div class="metric-label">Active Clients</div>
+                <div class="metric-change">{{ metrics.growth_data.clients_growth }} this month</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Properties Section -->
+            <div class="section-card">
+                <h2 class="section-title">Recent Properties</h2>
+                <div class="property-grid">
+                    {% for property in properties %}
+                        <div class="property-card">
+                            <div class="property-image">{{ property.icon }}</div>
+                            <div class="property-details">
+                                <h3>{{ property.title }}</h3>
+                                <div class="property-price">{{ property.price }}</div>
+                                <div class="property-location">📍 {{ property.location }}</div>
+                                <span class="property-status {{ property.status }}">{{ property.status|title }}</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Activity Section -->
+            <div class="section-card">
+                <h2 class="section-title">Recent Activity</h2>
+                {% for activity in activities %}
+                    <div class="activity-item">
+                        <div class="activity-icon">{{ activity.icon }}</div>
+                        <div class="activity-content">
+                            <div class="activity-title">{{ activity.title }}</div>
+                            <div class="activity-time">{{ activity.description }}</div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
