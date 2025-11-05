@@ -1,4 +1,15 @@
+import './bootstrap.js';
 import './styles/app.css';
+import './styles/crud.css';
+import './styles/dashboard.css';
+import './styles/landing.css';
+import './styles/login.css';
+import './styles/signup.css';
+import './styles/furniture.css';
+import './styles/client_view.css';
+import './styles/clients.css';
+import './styles/listing.css';
+import './styles/furniture_new.css';
 
 document.addEventListener('DOMContentLoaded', function() {
     // Tab switching functionality

@@ -2,88 +2,163 @@
 
 {% block title %}{{ company_name }} - Dashboard{% endblock %}
 
+{% block stylesheets %}
+    {{ encore_entry_link_tags('app') }}
+{% endblock %}
+
 {% block body %}
-    <div class="container">
-        <!-- Header -->
-        <div class="header">
-            <div class="header-content">
-                <div class="logo-section">
-                    <div class="logo-icon"></div>
-                    <div class="company-info">
-                        <h1>{{ company_name }}</h1>
-                        <p class="tagline">{{ tagline }}</p>
+<div class="dashboard-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="logo-image"></div>
+                <span class="logo-text">The Amantillo Property Co.</span>
+            </div>
+            <button class="sidebar-toggle">☰</button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="{{ path('app_dashboard') }}" class="sidebar-link active">
+                <span class="sidebar-icon">📊</span>
+                <span class="sidebar-text">Dashboard</span>
+            </a>
+            <a href="{{ path('app_property_index') }}" class="sidebar-link">
+                <span class="sidebar-icon">🏢</span>
+                <span class="sidebar-text">Properties</span>
+            </a>
+            <a href="{{ path('app_furniture_index') }}" class="sidebar-link">
+                <span class="sidebar-icon">🪑</span>
+                <span class="sidebar-text">Furniture</span>
+            </a>
+            <a href="{{ path('app_listing') }}" class="sidebar-link">
+                <span class="sidebar-icon">📋</span>
+                <span class="sidebar-text">Listings</span>
+            </a>
+            <a href="{{ path('app_clients_index') }}" class="sidebar-link">
+                <span class="sidebar-icon">👥</span>
+                <span class="sidebar-text">Clients</span>
+            </a>
+            <a href="{{ path('app_login') }}" class="sidebar-link">
+                <span class="sidebar-icon">↪️</span>
+                <span class="sidebar-text">LogOut</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-dashboard">
+        <!-- Metrics Cards -->
+        <div class="metrics-row">
+            <div class="metric-card-modern">
+                <div class="metric-header">
+                    <div>
+                        <div class="metric-label-modern">Total Properties</div>
+                        <div class="metric-value-modern">{{ metrics.total_properties }}</div>
+                    </div>
+                    <div class="metric-icon-modern">🏢</div>
+                </div>
+            </div>
+            
+            <div class="metric-card-modern">
+                <div class="metric-header">
+                    <div>
+                        <div class="metric-label-modern">Pending Properties</div>
+                        <div class="metric-value-modern">{{ metrics.properties_pending }}</div>
+                    </div>
+                    <div class="metric-icon-modern">🏠</div>
+                </div>
+            </div>
+            
+            <div class="metric-card-modern">
+                <div class="metric-header">
+                    <div>
+                        <div class="metric-label-modern">Total Properties Sold</div>
+                        <div class="metric-value-modern">{{ metrics.properties_sold }}</div>
+                    </div>
+                    <div class="metric-icon-modern">🏘️</div>
+                </div>
+            </div>
+
+            <div class="metric-card-modern">
+                <div class="metric-header">
+                    <div>
+                        <div class="metric-label-modern">Total Furniture</div>
+                        <div class="metric-value-modern">{{ metrics.total_furnitures }}</div>
+                    </div>
+                    <div class="metric-icon-modern">🛏️</div>
+                </div>
+            </div>
+
+            <div class="metric-card-modern">
+                <div class="metric-header">
+                    <div>
+                        <div class="metric-label-modern">Total Furnitures Sold</div>
+                        <div class="metric-value-modern">{{ metrics.furnitures_sold }}</div>
+                    </div>
+                    <div class="metric-icon-modern">🗄️</div>
+                </div>
+            </div>
+            
+            <div class="metric-card-modern">
+                <div class="metric-header">
+                    <div>
+                        <div class="metric-label-modern">Total Revenue</div>
+                        <div class="metric-value-modern">{{ metrics.total_revenue }}</div>
+                    </div>
+                    <div class="metric-icon-modern">💰</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transaction Report -->
+        <div class="transaction-section">
+            <div class="transaction-header">
+                <h3 class="section-title-modern">Transaction Report</h3>
+                <div class="transaction-actions">
+                    <div class="search-bar-small">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search any parameter..." class="search-input-small">
                     </div>
                 </div>
-                <div class="nav-tabs">
-                    <a href="{{ path('app_dashboard') }}" class="nav-tab active">Dashboard</a>
-                    <a href="#" class="nav-tab">Properties</a>
-                    <a href="#" class="nav-tab">Clients</a>
-                    <a href="#" class="nav-tab">Reports</a>
-                </div>
+            </div>
+            
+            <div class="transaction-table-wrapper">
+                <table class="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID <span class="sort-icon"></span></th>
+                            <th>Customer Name <span class="sort-icon"></span></th>
+                            <th>Property Name <span class="sort-icon"></span></th>
+                            <th>Downpayment</th>
+                            <th>Monthly</th>
+                            <th>Date <span class="sort-icon"></span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for transaction in transactions %}
+                        <tr>
+                            <td>{{ transaction.order_id }}</td>
+                            <td>{{ transaction.customer_name }}</td>
+                            <td>{{ transaction.property_name }}</td>
+                            <td>{{ transaction.purchase_type }}</td>
+                            <td>{{ transaction.price }}</td>
+                            <td>{{ transaction.date }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
             </div>
         </div>
+    </main>
+</div>
+{% endblock %}
 
-        <!-- Metrics Grid -->
-        <div class="metrics-grid">
-            <div class="metric-card">
-                <div class="metric-icon">🏠</div>
-                <div class="metric-value">{{ metrics.active_listings }}</div>
-                <div class="metric-label">Active Listings</div>
-                <div class="metric-change">{{ metrics.growth_data.listings_growth }} this month</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-icon">💰</div>
-                <div class="metric-value">{{ metrics.monthly_revenue }}</div>
-                <div class="metric-label">Monthly Revenue</div>
-                <div class="metric-change">{{ metrics.growth_data.revenue_growth }} this month</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-icon">📈</div>
-                <div class="metric-value">{{ metrics.properties_sold }}</div>
-                <div class="metric-label">Properties Sold</div>
-                <div class="metric-change">{{ metrics.growth_data.sold_growth }} this month</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-icon">👥</div>
-                <div class="metric-value">{{ metrics.active_clients }}</div>
-                <div class="metric-label">Active Clients</div>
-                <div class="metric-change">{{ metrics.growth_data.clients_growth }} this month</div>
-            </div>
-        </div>
-
-        <!-- Main Content -->
-        <div class="main-content">
-            <!-- Properties Section -->
-            <div class="section-card">
-                <h2 class="section-title">Recent Properties</h2>
-                <div class="property-grid">
-                    {% for property in properties %}
-                        <div class="property-card">
-                            <div class="property-image">{{ property.icon }}</div>
-                            <div class="property-details">
-                                <h3>{{ property.title }}</h3>
-                                <div class="property-price">{{ property.price }}</div>
-                                <div class="property-location">📍 {{ property.location }}</div>
-                                <span class="property-status {{ property.status }}">{{ property.status|title }}</span>
-                            </div>
-                        </div>
-                    {% endfor %}
-                </div>
-            </div>
-
-            <!-- Activity Section -->
-            <div class="section-card">
-                <h2 class="section-title">Recent Activity</h2>
-                {% for activity in activities %}
-                    <div class="activity-item">
-                        <div class="activity-icon">{{ activity.icon }}</div>
-                        <div class="activity-content">
-                            <div class="activity-title">{{ activity.title }}</div>
-                            <div class="activity-time">{{ activity.description }}</div>
-                        </div>
-                    </div>
-                {% endfor %}
-            </div>
-        </div>
-    </div>
+{% block javascripts %}
+<script>
+    // Sidebar toggle for mobile
+    document.querySelector('.sidebar-toggle')?.addEventListener('click', function() {
+        document.querySelector('.sidebar').classList.toggle('mobile-open');
+    });
+</script>
 {% endblock %}

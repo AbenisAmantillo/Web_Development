@@ -1,0 +1,130 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Client Dashboard{% endblock %}
+
+{% block stylesheets %}
+    {{ encore_entry_link_tags('app') }}
+{% endblock %}
+
+{% block body %}
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🏠</span>
+                <span class="logo-text">The Amantillo Property Co.</span>
+            </div>
+            <div class="nav-icons">
+            <a href="{{ path('app_login') }}" class="icon-button logout-btn">↪️</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Find The Perfect Furniture To Complete Your Home</h1>
+            <p class="hero-subtitle">We specialize in buying and selling high-quality, memorable furniture,<br>meticulously preserving their unique memories.</p>
+            <button class="cta-button">Shop Now</button>
+        </div>
+        <button class="scroll-down" aria-label="Scroll down">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </button>
+    </section>
+
+    <div class="dashboard-container">
+        <!-- Featured Properties Section -->
+        <section>
+            <div class="section-header">
+                <p class="section-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    Properties
+                </p>
+                <h2 class="section-title">Featured Properties</h2>
+            </div>
+
+            <div class="properties-grid">
+                {% for property in featured_properties %}
+                    <div class="property-card">
+                        <div class="property-image">
+                            {% if property.imageFileName %}
+                                <img src="{{ asset('uploads/property/' ~ property.imageFileName) }}" alt="{{ property.title }}">
+                            {% else %}
+                                <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80" alt="{{ property.title }}">
+                            {% endif %}
+                            <span class="property-badge">Rent To Own</span>
+                        </div>
+                        <div class="property-content">
+                            <h3 class="property-title">{{ property.title }}</h3>
+                            <p class="property-location">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                                {{ property.address }}
+                            </p>
+                            <div class="property-footer">
+                                <span class="property-price">₱{{ property.price|number_format(0, '.', ',') }}</span>
+                                <a class="btn-view">Choose Property</a>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+                        <p style="color: #6b7280; font-size: 1.125rem;">No properties available at the moment.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Available Furniture Section -->
+        {% if available_furniture|length > 0 %}
+        <section style="margin-top: 5rem;">
+            <div class="section-header">
+                <p class="section-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="8" width="18" height="12" rx="2"></rect>
+                        <path d="M7 8V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"></path>
+                    </svg>
+                    Furniture
+                </p>
+                <h2 class="section-title">Available Furniture</h2>
+            </div>
+
+            <div class="properties-grid">
+                {% for furniture in available_furniture %}
+                    <div class="property-card">
+                        <div class="property-image">
+                            {% if furniture.image %}
+                                <img src="{{ asset('uploads/furniture/' ~ furniture.image) }}" alt="{{ furniture.name }}">
+                            {% else %}
+                                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80" alt="{{ furniture.name }}">
+                            {% endif %}
+                            <span class="property-badge">{{ furniture.status }}</span>
+                        </div>
+                        <div class="property-content">
+                            <h3 class="property-title">{{ furniture.name }}</h3>
+                            <p class="property-location">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                </svg>
+                                Status: {{ furniture.status }}
+                            </p>
+                            <div class="property-footer" style="margin-top: 1.5rem;">
+                                <span class="property-price">₱{{ furniture.price|number_format(2, '.', ',') }}</span>
+                                <a class="btn-view">Add Furniture</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+    </div>
+{% endblock %}

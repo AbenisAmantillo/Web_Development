@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Sign Up - Real Estate{% endblock %}
+
+{% block body %}
+<div class="modern-signup-wrapper">
+    <div class="modern-signup-container">
+        <!-- Left side with signup form -->
+        <div class="signup-left">
+            <div class="signup-form-card">
+                <h2>Create Your Account</h2>
+                <p class="signup-subtitle">Join us today and start your journey</p>
+
+                <div class="account-type-badge">
+                    <span class="badge-label">Account Type:</span>
+                    <span class="badge-value">{{ user_type }}</span>
+                </div>
+
+                {# ✅ UPDATED ERROR DISPLAY #}
+                {% if errors is not empty %}
+                    <div class="form-errors">
+                        {% for error in errors %}
+                            <p class="error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <form method="post">
+                    <div class="form-group">
+                        <input type="text" name="username" placeholder="Enter Username" required>
+                    </div>
+
+                    <div class="form-group phone-input">
+                        <input type="text" name="phone" placeholder="Enter Phone Number"
+                            pattern="09\d{9}"
+                            title="Phone number must start with 09 (11 digits total)"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="password" name="password" placeholder="Password" required>
+                    </div>
+
+                    <button type="submit" class="signup-button">Create Account</button>
+                </form>
+
+                <div class="login-link">
+                    Already have an account? <a href="{{ path('app_login') }}">Log in</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right side with animated blobs -->
+        <div class="signup-right">
+            <div class="blob-container">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="blob blob-3"></div>
+                <div class="blob blob-4"></div>
+            </div>
+            <div class="signup-left-text">
+                <h3>Welcome to Our Platform</h3>
+                <p>Create your account and unlock access to all premium features and exclusive content</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

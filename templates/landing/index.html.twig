@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Welcome - Amantillo Property Co.{% endblock %}
+
+{% block body %}
+<div class="login-container">
+    <div class="login-wrapper">
+        
+        <!-- Header Section -->
+        <header class="login-header">
+            <h1>Welcome To Amantillo Property Co.</h1>
+            <p>Please select your account type to continue</p>
+        </header>
+
+        <!-- Login Options -->
+        <main class="login-options">
+            <!-- Admin Card -->
+            <section class="login-card admin-card">
+                <div class="admin-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 1v22M1 12h22M4.93 4.93l14.14 14.14M4.93 19.07l14.14-14.14"/>
+                    </svg>
+                </div>
+                <h2>Admin Portal</h2>
+                <p>Access administrative dashboard and system controls</p>
+                <a href="{{ path('app_signup') }}?type=admin" class="btn btn-admin">
+                    Sign In as Admin
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+            </section>
+
+            <!-- Client Card -->
+            <section class="login-card client-card">
+                <div class="client-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </div>
+                <h2>Client Portal</h2>
+                <p>Access your account and manage your services</p>
+                <a href="{{ path('app_signup') }}?type=client" class="btn btn-client">
+                    Sign In as Client
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+            </section>
+        </main>
+    </div>
+</div>
+{% endblock %}
